@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+redis
+kafka-python-ng
+python-dotenv
+
+
+prometheus-fastapi-instrumentator

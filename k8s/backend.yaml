@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devtrack-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devtrack-backend
+  template:
+    metadata:
+      labels:
+        app: devtrack-backend
+    spec:
+      containers:
+        - name: backend
+          image: devtrack-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql+psycopg2://devtrack_user:devtrack_pass@postgres:5432/devtrack_db"
+            - name: REDIS_HOST
+              value: "redis"
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka:9092"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: devtrack-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
