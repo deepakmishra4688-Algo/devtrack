@@ -1,5 +1,5 @@
 # DevTrack — Cloud-Native Kanban & Task Management Platform
-![CI/CD Pipeline](https://github.com/deepakmishra4688-Algo/devtrack/actions/workflows/ci-cd.yaml/badge.svg)
+[![DevTrack CI/CD Pipeline](https://github.com/deepakmishra4688-Algo/devtrack/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/deepakmishra4688-Algo/devtrack/actions/workflows/ci-cd.yaml)
 DevTrack is an event-driven, full-stack SaaS Kanban board built with a production-grade microservices architecture. It combines a modern React + Tailwind CSS frontend with a Python FastAPI backend, PostgreSQL database, Redis caching, Apache Kafka event streaming, Prometheus + Grafana observability, Docker containerization, Kubernetes orchestration, Terraform AWS provisioning, and GitHub Actions CI/CD.
 
 ---
